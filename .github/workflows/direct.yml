@@ -1,0 +1,35 @@
+name: Suivi en direct
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/5 13-20 * * 1-5"   # couvre la séance US en heure d'été et d'hiver
+permissions:
+  contents: write
+concurrency: depot
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Séance US ouverte ?
+        id: open
+        run: |
+          H=$(TZ=America/New_York date +%H%M)
+          if [ "$H" -ge 0930 ] && [ "$H" -le 1605 ]; then echo "go=1" >> $GITHUB_OUTPUT; fi
+      - uses: actions/checkout@v4
+        if: steps.open.outputs.go == '1'
+      - uses: actions/setup-python@v5
+        if: steps.open.outputs.go == '1'
+        with: { python-version: "3.12" }
+      - if: steps.open.outputs.go == '1'
+        run: pip install -r requirements.txt && python live.py
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          CONTROL_CODE: ${{ secrets.CONTROL_CODE }}
+      - name: Enregistrer le journal
+        if: steps.open.outputs.go == '1'
+        run: |
+          git config user.name "agent-spx500"
+          git config user.email "actions@github.com"
+          git add state
+          git commit -m "Suivi $(date -u +%F_%H%M)" || echo "rien à enregistrer"
+          git pull --rebase && git push

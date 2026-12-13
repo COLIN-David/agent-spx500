@@ -1,0 +1,26 @@
+name: Entraînement (simulation 2 semaines)
+on:
+  workflow_dispatch:
+  push:
+    paths: ["config.py", "strategy.py", "simulate.py", "backtest.py", "learn.py"]
+  schedule:
+    - cron: "0 22 * * 5"   # chaque vendredi 22h UTC (samedi 2h Réunion)
+permissions:
+  contents: write
+concurrency: depot
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python backtest.py
+      - name: Enregistrer le rapport
+        run: |
+          git config user.name "agent-spx500"
+          git config user.email "actions@github.com"
+          git add reports state
+          git commit -m "Entraînement $(date -u +%F)" || echo "rien à enregistrer"
+          git pull --rebase && git push
