@@ -8,7 +8,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install requests && python -c "import notify; print(notify.send('TEST AGENT SPX500', 'Notification de test : la chaîne GitHub → ntfy fonctionne. Aucune action à faire.', 'default'))"
+      - name: Envoi du test
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           CONTROL_CODE: ${{ secrets.CONTROL_CODE }}
+        run: |
+          pip install requests
+          python -c "import notify, sys; ok = notify.send('TEST AGENT SPX500', 'Notification de test - la chaine GitHub vers ntfy fonctionne. Aucune action a faire.', 'default'); print('envoye' if ok else 'echec'); sys.exit(0 if ok else 1)"
