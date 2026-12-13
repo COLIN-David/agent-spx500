@@ -1,0 +1,14 @@
+name: Test notification ntfy
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/test_ntfy.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests && python -c "import notify; print(notify.send('TEST AGENT SPX500', 'Notification de test : la chaîne GitHub → ntfy fonctionne. Aucune action à faire.', 'default'))"
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          CONTROL_CODE: ${{ secrets.CONTROL_CODE }}
