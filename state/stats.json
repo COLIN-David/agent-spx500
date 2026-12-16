@@ -36,12 +36,12 @@
   "HORS-ZONE|1.0": {
    "bucket": "HORS-ZONE",
    "ratio": 1.0,
-   "trades": 2,
-   "gagnants": 2,
+   "trades": 3,
+   "gagnants": 3,
    "taux_reussite": 1.0,
-   "taux_prudent": 0.426,
+   "taux_prudent": 0.527,
    "r_moyen": 1.0,
-   "pnl_eur": 2.61,
+   "pnl_eur": 4.15,
    "alerte_autorisee": false
   },
   "HORS-ZONE|1.5": {
@@ -69,12 +69,12 @@
   "TOUS|1.0": {
    "bucket": "TOUS",
    "ratio": 1.0,
-   "trades": 2,
-   "gagnants": 2,
+   "trades": 3,
+   "gagnants": 3,
    "taux_reussite": 1.0,
-   "taux_prudent": 0.426,
+   "taux_prudent": 0.527,
    "r_moyen": 1.0,
-   "pnl_eur": 2.61,
+   "pnl_eur": 4.15,
    "alerte_autorisee": false
   },
   "TOUS|1.5": {
@@ -102,12 +102,12 @@
   "VENTE-A|1.0": {
    "bucket": "VENTE-A",
    "ratio": 1.0,
-   "trades": 1,
-   "gagnants": 1,
+   "trades": 2,
+   "gagnants": 2,
    "taux_reussite": 1.0,
-   "taux_prudent": 0.271,
+   "taux_prudent": 0.426,
    "r_moyen": 1.0,
-   "pnl_eur": 1.15,
+   "pnl_eur": 2.69,
    "alerte_autorisee": false
   },
   "VENTE-A|1.5": {
