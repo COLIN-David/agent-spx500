@@ -30,8 +30,8 @@
    "risk_eur": 1.65,
    "open": true,
    "tp": 6955.239285714286,
-   "last_bar": 6563,
-   "mfe_r": 0.35,
+   "last_bar": 6564,
+   "mfe_r": 1.0,
    "pnl_eur": null,
    "capital_after": 100.0,
    "date": "2026-12-16"
@@ -66,8 +66,8 @@
    "risk_eur": 1.65,
    "open": true,
    "tp": 6946.733928571429,
-   "last_bar": 6563,
-   "mfe_r": 0.35,
+   "last_bar": 6564,
+   "mfe_r": 1.0,
    "pnl_eur": null,
    "capital_after": 100.0,
    "date": "2026-12-16"
@@ -102,8 +102,8 @@
    "risk_eur": 1.65,
    "open": true,
    "tp": 6938.228571428572,
-   "last_bar": 6563,
-   "mfe_r": 0.35,
+   "last_bar": 6564,
+   "mfe_r": 1.0,
    "pnl_eur": null,
    "capital_after": 100.0,
    "date": "2026-12-16"
