@@ -1,70 +1,15 @@
 {
  "ouvertures": {
-  "jours": 49,
-  "range_30min_moyen_pts": 41.3,
-  "range_jour_moyen_pts": 100.2,
+  "jours": 50,
+  "range_30min_moyen_pts": 44.1,
+  "range_jour_moyen_pts": 107.5,
   "part_range_30min_pct": 46.0,
-  "sens_30min_egal_sens_jour_pct": 61.0,
+  "sens_30min_egal_sens_jour_pct": 62.0,
   "gaps_significatifs": 45,
-  "gaps_combles_pct": 44.0,
-  "cassures": 47,
-  "cassure_tenue_pct": 47.0,
+  "gaps_combles_pct": 51.0,
+  "cassures": 48,
+  "cassure_tenue_pct": 54.0,
   "detail": [
-   {
-    "date": "2026-11-20",
-    "gap_pct": -0.36,
-    "gap_comblé": true,
-    "range_30min_pts": 57.0,
-    "range_jour_pts": 318.8,
-    "sens_30min": "hausse",
-    "sens_jour": "baisse",
-    "1re_cassure": "haut",
-    "cassure_tenue": false
-   },
-   {
-    "date": "2026-11-23",
-    "gap_pct": 4.79,
-    "gap_comblé": false,
-    "range_30min_pts": 114.8,
-    "range_jour_pts": 146.2,
-    "sens_30min": "baisse",
-    "sens_jour": "baisse",
-    "1re_cassure": "haut",
-    "cassure_tenue": false
-   },
-   {
-    "date": "2026-11-24",
-    "gap_pct": -1.03,
-    "gap_comblé": false,
-    "range_30min_pts": 83.0,
-    "range_jour_pts": 88.5,
-    "sens_30min": "hausse",
-    "sens_jour": "hausse",
-    "1re_cassure": "haut",
-    "cassure_tenue": false
-   },
-   {
-    "date": "2026-11-25",
-    "gap_pct": -2.22,
-    "gap_comblé": false,
-    "range_30min_pts": 84.0,
-    "range_jour_pts": 231.5,
-    "sens_30min": "hausse",
-    "sens_jour": "hausse",
-    "1re_cassure": "haut",
-    "cassure_tenue": true
-   },
-   {
-    "date": "2026-11-27",
-    "gap_pct": 1.25,
-    "gap_comblé": false,
-    "range_30min_pts": 63.0,
-    "range_jour_pts": 97.8,
-    "sens_30min": "baisse",
-    "sens_jour": "hausse",
-    "1re_cassure": "bas",
-    "cassure_tenue": false
-   },
    {
     "date": "2026-11-30",
     "gap_pct": 0.4,
@@ -174,18 +119,73 @@
     "sens_jour": "hausse",
     "1re_cassure": "bas",
     "cassure_tenue": false
+   },
+   {
+    "date": "2026-12-14",
+    "gap_pct": 1.2,
+    "gap_comblé": true,
+    "range_30min_pts": 50.0,
+    "range_jour_pts": 145.2,
+    "sens_30min": "hausse",
+    "sens_jour": "baisse",
+    "1re_cassure": "bas",
+    "cassure_tenue": true
+   },
+   {
+    "date": "2026-12-15",
+    "gap_pct": 0.52,
+    "gap_comblé": true,
+    "range_30min_pts": 44.2,
+    "range_jour_pts": 137.0,
+    "sens_30min": "baisse",
+    "sens_jour": "baisse",
+    "1re_cassure": "bas",
+    "cassure_tenue": true
+   },
+   {
+    "date": "2026-12-16",
+    "gap_pct": 0.47,
+    "gap_comblé": true,
+    "range_30min_pts": 41.2,
+    "range_jour_pts": 109.8,
+    "sens_30min": "baisse",
+    "sens_jour": "hausse",
+    "1re_cassure": "haut",
+    "cassure_tenue": true
+   },
+   {
+    "date": "2026-12-17",
+    "gap_pct": 1.26,
+    "gap_comblé": false,
+    "range_30min_pts": 63.8,
+    "range_jour_pts": 150.0,
+    "sens_30min": "hausse",
+    "sens_jour": "hausse",
+    "1re_cassure": "haut",
+    "cassure_tenue": true
+   },
+   {
+    "date": "2026-12-18",
+    "gap_pct": -0.03,
+    "gap_comblé": null,
+    "range_30min_pts": 50.5,
+    "range_jour_pts": 141.5,
+    "sens_30min": "hausse",
+    "sens_jour": "hausse",
+    "1re_cassure": "haut",
+    "cassure_tenue": true
    }
   ]
  },
  "zones": {
-  "zones_detectees": 63,
+  "zones_detectees": 65,
   "demande": {
-   "testees": 24,
-   "respectees_pct": 54
+   "testees": 25,
+   "respectees_pct": 56
   },
   "offre": {
-   "testees": 32,
-   "respectees_pct": 59
+   "testees": 33,
+   "respectees_pct": 64
   }
  }
 }
