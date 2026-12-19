@@ -8,18 +8,18 @@
    "taux_reussite": 1.0,
    "taux_prudent": 0.426,
    "r_moyen": 1.0,
-   "pnl_eur": 2.7,
+   "pnl_eur": 3.02,
    "alerte_autorisee": false
   },
   "HORS-ZONE|1.5": {
    "bucket": "HORS-ZONE",
    "ratio": 1.5,
    "trades": 2,
-   "gagnants": 1,
-   "taux_reussite": 0.5,
-   "taux_prudent": 0.121,
-   "r_moyen": 0.25,
-   "pnl_eur": 0.12,
+   "gagnants": 2,
+   "taux_reussite": 1.0,
+   "taux_prudent": 0.426,
+   "r_moyen": 1.5,
+   "pnl_eur": 4.58,
    "alerte_autorisee": false
   },
   "HORS-ZONE|2.0": {
@@ -30,7 +30,40 @@
    "taux_reussite": 0.5,
    "taux_prudent": 0.121,
    "r_moyen": -0.11,
-   "pnl_eur": -0.77,
+   "pnl_eur": -1.09,
+   "alerte_autorisee": false
+  },
+  "M15-INDECISE|1.0": {
+   "bucket": "M15-INDECISE",
+   "ratio": 1.0,
+   "trades": 1,
+   "gagnants": 1,
+   "taux_reussite": 1.0,
+   "taux_prudent": 0.271,
+   "r_moyen": 1.0,
+   "pnl_eur": 1.86,
+   "alerte_autorisee": false
+  },
+  "M15-INDECISE|1.5": {
+   "bucket": "M15-INDECISE",
+   "ratio": 1.5,
+   "trades": 1,
+   "gagnants": 1,
+   "taux_reussite": 1.0,
+   "taux_prudent": 0.271,
+   "r_moyen": 1.5,
+   "pnl_eur": 2.81,
+   "alerte_autorisee": false
+  },
+  "M15-INDECISE|2.0": {
+   "bucket": "M15-INDECISE",
+   "ratio": 2.0,
+   "trades": 1,
+   "gagnants": 0,
+   "taux_reussite": 0.0,
+   "taux_prudent": 0.0,
+   "r_moyen": -1.0,
+   "pnl_eur": -1.97,
    "alerte_autorisee": false
   },
   "TOUS|1.0": {
@@ -41,18 +74,18 @@
    "taux_reussite": 1.0,
    "taux_prudent": 0.426,
    "r_moyen": 1.0,
-   "pnl_eur": 2.7,
+   "pnl_eur": 3.02,
    "alerte_autorisee": false
   },
   "TOUS|1.5": {
    "bucket": "TOUS",
    "ratio": 1.5,
    "trades": 2,
-   "gagnants": 1,
-   "taux_reussite": 0.5,
-   "taux_prudent": 0.121,
-   "r_moyen": 0.25,
-   "pnl_eur": 0.12,
+   "gagnants": 2,
+   "taux_reussite": 1.0,
+   "taux_prudent": 0.426,
+   "r_moyen": 1.5,
+   "pnl_eur": 4.58,
    "alerte_autorisee": false
   },
   "TOUS|2.0": {
@@ -63,59 +96,88 @@
    "taux_reussite": 0.5,
    "taux_prudent": 0.121,
    "r_moyen": -0.11,
-   "pnl_eur": -0.77,
+   "pnl_eur": -1.09,
    "alerte_autorisee": false
   },
   "VENTE-A|1.0": {
    "bucket": "VENTE-A",
    "ratio": 1.0,
-   "trades": 2,
-   "gagnants": 2,
+   "trades": 1,
+   "gagnants": 1,
    "taux_reussite": 1.0,
-   "taux_prudent": 0.426,
+   "taux_prudent": 0.271,
    "r_moyen": 1.0,
-   "pnl_eur": 2.7,
+   "pnl_eur": 1.16,
    "alerte_autorisee": false
   },
   "VENTE-A|1.5": {
    "bucket": "VENTE-A",
    "ratio": 1.5,
-   "trades": 2,
+   "trades": 1,
    "gagnants": 1,
-   "taux_reussite": 0.5,
-   "taux_prudent": 0.121,
-   "r_moyen": 0.25,
-   "pnl_eur": 0.12,
+   "taux_reussite": 1.0,
+   "taux_prudent": 0.271,
+   "r_moyen": 1.5,
+   "pnl_eur": 1.77,
    "alerte_autorisee": false
   },
   "VENTE-A|2.0": {
    "bucket": "VENTE-A",
    "ratio": 2.0,
-   "trades": 2,
+   "trades": 1,
    "gagnants": 1,
-   "taux_reussite": 0.5,
-   "taux_prudent": 0.121,
-   "r_moyen": -0.11,
-   "pnl_eur": -0.77,
+   "taux_reussite": 1.0,
+   "taux_prudent": 0.271,
+   "r_moyen": 0.77,
+   "pnl_eur": 0.88,
+   "alerte_autorisee": false
+  },
+  "VENTE-B|1.0": {
+   "bucket": "VENTE-B",
+   "ratio": 1.0,
+   "trades": 1,
+   "gagnants": 1,
+   "taux_reussite": 1.0,
+   "taux_prudent": 0.271,
+   "r_moyen": 1.0,
+   "pnl_eur": 1.86,
+   "alerte_autorisee": false
+  },
+  "VENTE-B|1.5": {
+   "bucket": "VENTE-B",
+   "ratio": 1.5,
+   "trades": 1,
+   "gagnants": 1,
+   "taux_reussite": 1.0,
+   "taux_prudent": 0.271,
+   "r_moyen": 1.5,
+   "pnl_eur": 2.81,
+   "alerte_autorisee": false
+  },
+  "VENTE-B|2.0": {
+   "bucket": "VENTE-B",
+   "ratio": 2.0,
+   "trades": 1,
+   "gagnants": 0,
+   "taux_reussite": 0.0,
+   "taux_prudent": 0.0,
+   "r_moyen": -1.0,
+   "pnl_eur": -1.97,
    "alerte_autorisee": false
   }
  },
  "causes_de_pertes": [
   [
-   "Entrée un peu éloignée de l'EMA20",
-   2
-  ],
-  [
-   "Bougie de rejet moyenne",
-   2
-  ],
-  [
    "Hors zone d'offre/demande M15",
-   2
+   1
+  ],
+  [
+   "Structure M15 indécise (acceptée car H1 en tendance nette)",
+   1
   ],
   [
    "Le prix est allé à plus de +0,5 R avant de se retourner : objectif peut-être trop loin",
-   2
+   1
   ]
  ]
 }

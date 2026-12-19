@@ -111,7 +111,7 @@
    },
    {
     "date": "2026-12-11",
-    "gap_pct": -0.13,
+    "gap_pct": -0.12,
     "gap_comblé": true,
     "range_30min_pts": 41.5,
     "range_jour_pts": 97.0,
@@ -122,7 +122,7 @@
    },
    {
     "date": "2026-12-14",
-    "gap_pct": 1.2,
+    "gap_pct": 1.21,
     "gap_comblé": true,
     "range_30min_pts": 50.0,
     "range_jour_pts": 145.2,
@@ -178,14 +178,14 @@
   ]
  },
  "zones": {
-  "zones_detectees": 65,
+  "zones_detectees": 63,
   "demande": {
    "testees": 25,
    "respectees_pct": 56
   },
   "offre": {
-   "testees": 33,
-   "respectees_pct": 64
+   "testees": 31,
+   "respectees_pct": 61
   }
  }
 }
