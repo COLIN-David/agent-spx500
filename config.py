@@ -53,6 +53,13 @@ SL_MIN_ATR = 0.50           # stop trop serré → refus
 SL_MAX_ATR = 2.50           # stop trop large → refus
 SL_LOOKBACK_BARS = 6        # bougies M5 pour trouver le dernier HL / LH
 
+# --- Assouplissements testés (voir CHANGELOG.md) ----------------------------
+# Structure M15 « indécise » acceptée (note B max) si la tendance H1 est nette
+# (écart EMA20/EMA60 H1 ≥ INDECISE_MIN_H1_STRENGTH ATR) et si la clôture M15
+# est du bon côté de son EMA20.
+ACCEPT_INDECISE_M15 = True
+INDECISE_MIN_H1_STRENGTH = 0.5
+
 # --- Ratios gain:risque testés en parallèle ---------------------------------
 RATIOS = [1.0, 1.5, 2.0]
 
@@ -63,3 +70,8 @@ ALERT_MIN_WINRATE = 0.75    # 75 % de trades gagnants minimum
 
 # --- Simulation d'entraînement ----------------------------------------------
 BACKTEST_SESSIONS = 10      # 2 semaines de bourse
+
+# --- Validation réglage / hors réglage (rapport reports/VALIDATION.md) -------
+# Réglage = les BACKTEST_SESSIONS dernières séances (celles lues pour décider).
+# Validation = les séances plus anciennes, jamais utilisées pour régler.
+VALIDATION_SKIP_FIRST = 3   # séances de chauffe des EMA H1 ignorées

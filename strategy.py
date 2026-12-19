@@ -58,12 +58,22 @@ def evaluate(df: pd.DataFrame, i: int):
         return None, "historique insuffisant"
 
     trend, struct = r["h1_trend"], r["m15_struct"]
+    relaxed = False
     if trend == "haussière" and struct == "HH/HL":
         side = "ACHAT"
     elif trend == "baissière" and struct == "LH/LL":
         side = "VENTE"
     elif trend == "range":
         return None, "H1 en range"
+    elif struct == "indécise" and config.ACCEPT_INDECISE_M15:
+        h1s = abs(r["h1_strength"]) if pd.notna(r["h1_strength"]) else 0
+        side = "ACHAT" if trend == "haussière" else "VENTE"
+        right = (r["m15_close"] > r["m15_ema20"]) if side == "ACHAT" else (r["m15_close"] < r["m15_ema20"])
+        if h1s < config.INDECISE_MIN_H1_STRENGTH:
+            return None, "structure M15 indécise et tendance H1 pas assez nette"
+        if not right:
+            return None, "structure M15 indécise et M15 du mauvais côté de l'EMA20"
+        relaxed = True
     else:
         return None, f"structure M15 {struct} non alignée avec H1 {trend}"
 
@@ -112,6 +122,8 @@ def evaluate(df: pd.DataFrame, i: int):
              + max(0.0, 1 - dist / config.MAX_DIST_EMA_ATR) * 15
              + (15 if m15_ok else 0))
     grade = "A" if score >= 75 else "B" if score >= 55 else "C"
+    if relaxed and grade == "A":
+        grade = "B"  # structure M15 non confirmée : jamais en note A
 
     tags = []
     if t < "10:00":
@@ -128,6 +140,8 @@ def evaluate(df: pd.DataFrame, i: int):
         tags.append("Hors zone d'offre/demande M15")
     if not m15_ok:
         tags.append("M15 pas encore du bon côté de son EMA20")
+    if relaxed:
+        tags.append("Structure M15 indécise (acceptée car H1 en tendance nette)")
 
     return {
         "bar": i, "time": df.index[i] + pd.Timedelta("5min"), "side": side,
@@ -137,5 +151,5 @@ def evaluate(df: pd.DataFrame, i: int):
         "ema20": float(r["ema20"]), "ema60": float(r["ema60"]),
         "h1_strength": round(float(strength), 2), "wick": round(float(wick), 2),
         "engulf": bool(engulf), "dist_ema_atr": round(float(dist), 2),
-        "in_zone": in_zone, "entry_tags": tags,
+        "in_zone": in_zone, "struct_relax": relaxed, "entry_tags": tags,
     }, "setup valide"

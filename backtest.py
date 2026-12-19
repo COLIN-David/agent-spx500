@@ -18,6 +18,56 @@ import zones
 from strategy import prepare
 
 
+# Variantes comparées : {nom: réglages config modifiés}. « actuel » = config.py tel quel.
+VARIANTES = {
+    "référence (sans assouplissement M15)": {"ACCEPT_INDECISE_M15": False},
+    "actuel": {},
+}
+
+
+def _metrics(pfs) -> dict:
+    out = {}
+    for r, pf in pfs.items():
+        ts = [t for t in pf.trades if t.get("pnl_eur") is not None]
+        n = len(ts)
+        out[r] = {"n": n, "w": sum(t["win"] for t in ts),
+                  "r": round(sum(t["r_multiple"] for t in ts), 2),
+                  "eur": round(sum(t["pnl_eur"] for t in ts), 2)}
+    return out
+
+
+def validation(df, sessions, fx) -> str:
+    """Compare les variantes sur la période de réglage ET sur une période jamais utilisée."""
+    reglage = sessions[-config.BACKTEST_SESSIONS:]
+    valid = sessions[config.VALIDATION_SKIP_FIRST:-config.BACKTEST_SESSIONS]
+    periods = [("Réglage", reglage), ("Validation (hors réglage)", valid)]
+    lines = ["# Validation des réglages", "",
+             "Un changement n'est gardé que s'il améliore AUSSI la période de validation,",
+             "jamais utilisée pour le régler. Simulation uniquement.", ""]
+    for name, days in periods:
+        if not days:
+            lines += [f"## {name}", "", "Pas assez de séances.", ""]
+            continue
+        lines += [f"## {name} : {days[0]:%d/%m} → {days[-1]:%d/%m} ({len(days)} séances)", "",
+                  "| Variante | Ratio | Trades | Réussite | Total R | R moyen | Résultat |",
+                  "|---|---|---|---|---|---|---|"]
+        for vname, over in VARIANTES.items():
+            saved = {k: getattr(config, k) for k in over}
+            for k, v in over.items():
+                setattr(config, k, v)
+            try:
+                pfs, _, _ = engine.run(df, days, eurusd=fx)
+            finally:
+                for k, v in saved.items():
+                    setattr(config, k, v)
+            for r, m in _metrics(pfs).items():
+                wr = f"{100 * m['w'] / m['n']:.0f} %" if m["n"] else "–"
+                rm = f"{m['r'] / m['n']:+.2f}" if m["n"] else "–"
+                lines.append(f"| {vname} | {r}:1 | {m['n']} | {wr} | {m['r']:+.2f} | {rm} | {m['eur']:+.2f} € |")
+        lines.append("")
+    return "\n".join(lines)
+
+
 def main():
     m5 = data.load_csv(sys.argv[1]) if len(sys.argv) > 1 else data.fetch_m5("60d")
     df = prepare(m5)
@@ -45,7 +95,11 @@ def main():
     for path in (name, "reports/DERNIER_ENTRAINEMENT.md"):
         with open(path, "w", encoding="utf-8") as f:
             f.write(md)
+    val = validation(df, sessions, fx)
+    with open("reports/VALIDATION.md", "w", encoding="utf-8") as f:
+        f.write(val)
     print(md[:3000])
+    print(val)
 
 
 if __name__ == "__main__":

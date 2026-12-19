@@ -31,6 +31,8 @@ def compute(trades: list) -> dict:
         by[(t["bucket"], t["ratio"])].append(t)
         by[("TOUS", t["ratio"])].append(t)
         by[("SUR-ZONE" if t.get("in_zone") else "HORS-ZONE", t["ratio"])].append(t)
+        if t.get("struct_relax"):
+            by[("M15-INDECISE", t["ratio"])].append(t)
     cats = {}
     for (bucket, ratio), ts in sorted(by.items(), key=lambda x: (x[0][0], x[0][1])):
         n = len(ts)
@@ -41,7 +43,7 @@ def compute(trades: list) -> dict:
             "taux_reussite": round(wr, 3), "taux_prudent": round(wilson_low(w, n), 3),
             "r_moyen": round(sum(t["r_multiple"] for t in ts) / n, 2),
             "pnl_eur": round(sum(t["pnl_eur"] for t in ts), 2),
-            "alerte_autorisee": bucket not in ("TOUS", "SUR-ZONE", "HORS-ZONE") and n >= config.ALERT_MIN_SAMPLES
+            "alerte_autorisee": bucket not in ("TOUS", "SUR-ZONE", "HORS-ZONE", "M15-INDECISE") and n >= config.ALERT_MIN_SAMPLES
             and wr >= config.ALERT_MIN_WINRATE,
         }
     reasons = Counter(r for t in closed if not t["win"] for r in t.get("loss_reasons", []))
