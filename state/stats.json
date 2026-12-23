@@ -1,25 +1,47 @@
 {
  "categories": {
+  "ACHAT-A|1.0": {
+   "bucket": "ACHAT-A",
+   "ratio": 1.0,
+   "trades": 1,
+   "gagnants": 1,
+   "taux_reussite": 1.0,
+   "taux_prudent": 0.271,
+   "r_moyen": 1.0,
+   "pnl_eur": 1.36,
+   "alerte_autorisee": false
+  },
+  "ACHAT-A|1.5": {
+   "bucket": "ACHAT-A",
+   "ratio": 1.5,
+   "trades": 1,
+   "gagnants": 1,
+   "taux_reussite": 1.0,
+   "taux_prudent": 0.271,
+   "r_moyen": 1.5,
+   "pnl_eur": 2.09,
+   "alerte_autorisee": false
+  },
   "HORS-ZONE|1.0": {
    "bucket": "HORS-ZONE",
    "ratio": 1.0,
-   "trades": 3,
-   "gagnants": 3,
+   "trades": 4,
+   "gagnants": 4,
    "taux_reussite": 1.0,
-   "taux_prudent": 0.527,
+   "taux_prudent": 0.598,
    "r_moyen": 1.0,
-   "pnl_eur": 4.56,
+   "pnl_eur": 5.92,
    "alerte_autorisee": false
   },
   "HORS-ZONE|1.5": {
    "bucket": "HORS-ZONE",
    "ratio": 1.5,
-   "trades": 3,
-   "gagnants": 2,
-   "taux_reussite": 0.667,
-   "taux_prudent": 0.254,
-   "r_moyen": 0.67,
-   "pnl_eur": 2.93,
+   "trades": 4,
+   "gagnants": 3,
+   "taux_reussite": 0.75,
+   "taux_prudent": 0.357,
+   "r_moyen": 0.88,
+   "pnl_eur": 5.02,
    "alerte_autorisee": false
   },
   "HORS-ZONE|2.0": {
@@ -69,23 +91,23 @@
   "TOUS|1.0": {
    "bucket": "TOUS",
    "ratio": 1.0,
-   "trades": 3,
-   "gagnants": 3,
+   "trades": 4,
+   "gagnants": 4,
    "taux_reussite": 1.0,
-   "taux_prudent": 0.527,
+   "taux_prudent": 0.598,
    "r_moyen": 1.0,
-   "pnl_eur": 4.56,
+   "pnl_eur": 5.92,
    "alerte_autorisee": false
   },
   "TOUS|1.5": {
    "bucket": "TOUS",
    "ratio": 1.5,
-   "trades": 3,
-   "gagnants": 2,
-   "taux_reussite": 0.667,
-   "taux_prudent": 0.254,
-   "r_moyen": 0.67,
-   "pnl_eur": 2.93,
+   "trades": 4,
+   "gagnants": 3,
+   "taux_reussite": 0.75,
+   "taux_prudent": 0.357,
+   "r_moyen": 0.88,
+   "pnl_eur": 5.02,
    "alerte_autorisee": false
   },
   "TOUS|2.0": {
