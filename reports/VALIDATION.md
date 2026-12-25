@@ -3,24 +3,24 @@
 Un changement n'est gardé que s'il améliore AUSSI la période de validation,
 jamais utilisée pour le régler. Simulation uniquement.
 
-## Réglage : 07/12 → 18/12 (10 séances)
+## Réglage : 11/12 → 24/12 (10 séances)
 
 | Variante | Ratio | Trades | Réussite | Total R | R moyen | Résultat |
 |---|---|---|---|---|---|---|
-| référence (sans assouplissement M15) | 1.0:1 | 2 | 100 % | +2.00 | +1.00 | +2.70 € |
-| référence (sans assouplissement M15) | 1.5:1 | 2 | 50 % | +0.50 | +0.25 | +0.12 € |
-| référence (sans assouplissement M15) | 2.0:1 | 2 | 50 % | -0.23 | -0.12 | -0.77 € |
-| actuel | 1.0:1 | 2 | 100 % | +2.00 | +1.00 | +3.02 € |
-| actuel | 1.5:1 | 2 | 100 % | +3.00 | +1.50 | +4.58 € |
-| actuel | 2.0:1 | 2 | 50 % | -0.23 | -0.12 | -1.09 € |
+| référence (sans assouplissement M15) | 1.0:1 | 2 | 100 % | +2.00 | +1.00 | +2.88 € |
+| référence (sans assouplissement M15) | 1.5:1 | 2 | 50 % | +0.50 | +0.25 | +0.44 € |
+| référence (sans assouplissement M15) | 2.0:1 | 2 | 50 % | +1.00 | +0.50 | +1.17 € |
+| actuel | 1.0:1 | 2 | 100 % | +2.00 | +1.00 | +3.20 € |
+| actuel | 1.5:1 | 2 | 100 % | +3.00 | +1.50 | +4.89 € |
+| actuel | 2.0:1 | 2 | 50 % | +1.00 | +0.50 | +0.86 € |
 
-## Validation (hors réglage) : 14/10 → 04/12 (37 séances)
+## Validation (hors réglage) : 20/10 → 10/12 (37 séances)
 
 | Variante | Ratio | Trades | Réussite | Total R | R moyen | Résultat |
 |---|---|---|---|---|---|---|
-| référence (sans assouplissement M15) | 1.0:1 | 6 | 67 % | +2.00 | +0.33 | +2.01 € |
-| référence (sans assouplissement M15) | 1.5:1 | 6 | 50 % | +1.50 | +0.25 | +0.10 € |
-| référence (sans assouplissement M15) | 2.0:1 | 6 | 33 % | +0.00 | +0.00 | -0.89 € |
-| actuel | 1.0:1 | 10 | 70 % | +4.00 | +0.40 | +4.73 € |
-| actuel | 1.5:1 | 10 | 60 % | +3.96 | +0.40 | +4.65 € |
-| actuel | 2.0:1 | 10 | 50 % | +3.46 | +0.35 | +3.60 € |
+| référence (sans assouplissement M15) | 1.0:1 | 7 | 71 % | +3.00 | +0.43 | +3.17 € |
+| référence (sans assouplissement M15) | 1.5:1 | 7 | 57 % | +3.00 | +0.43 | +1.88 € |
+| référence (sans assouplissement M15) | 2.0:1 | 7 | 43 % | +0.77 | +0.11 | -0.01 € |
+| actuel | 1.0:1 | 11 | 73 % | +5.00 | +0.45 | +5.86 € |
+| actuel | 1.5:1 | 11 | 64 % | +5.46 | +0.50 | +6.41 € |
+| actuel | 2.0:1 | 11 | 55 % | +4.23 | +0.38 | +4.46 € |
