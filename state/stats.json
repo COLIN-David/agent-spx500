@@ -8,7 +8,7 @@
    "taux_reussite": 1.0,
    "taux_prudent": 0.271,
    "r_moyen": 1.0,
-   "pnl_eur": 1.35,
+   "pnl_eur": 1.4,
    "alerte_autorisee": false
   },
   "ACHAT-A|1.5": {
@@ -19,7 +19,7 @@
    "taux_reussite": 1.0,
    "taux_prudent": 0.271,
    "r_moyen": 1.5,
-   "pnl_eur": 2.09,
+   "pnl_eur": 2.16,
    "alerte_autorisee": false
   },
   "ACHAT-A|2.0": {
@@ -30,7 +30,7 @@
    "taux_reussite": 1.0,
    "taux_prudent": 0.271,
    "r_moyen": 2.0,
-   "pnl_eur": 2.82,
+   "pnl_eur": 2.92,
    "alerte_autorisee": false
   },
   "HORS-ZONE|1.0": {
@@ -41,7 +41,7 @@
    "taux_reussite": 1.0,
    "taux_prudent": 0.426,
    "r_moyen": 1.0,
-   "pnl_eur": 3.2,
+   "pnl_eur": 3.21,
    "alerte_autorisee": false
   },
   "HORS-ZONE|1.5": {
@@ -52,7 +52,7 @@
    "taux_reussite": 1.0,
    "taux_prudent": 0.426,
    "r_moyen": 1.5,
-   "pnl_eur": 4.89,
+   "pnl_eur": 4.9,
    "alerte_autorisee": false
   },
   "HORS-ZONE|2.0": {
@@ -63,7 +63,7 @@
    "taux_reussite": 0.5,
    "taux_prudent": 0.121,
    "r_moyen": 0.5,
-   "pnl_eur": 0.86,
+   "pnl_eur": 1.0,
    "alerte_autorisee": false
   },
   "M15-INDECISE|1.0": {
@@ -74,7 +74,7 @@
    "taux_reussite": 1.0,
    "taux_prudent": 0.271,
    "r_moyen": 1.0,
-   "pnl_eur": 1.85,
+   "pnl_eur": 1.81,
    "alerte_autorisee": false
   },
   "M15-INDECISE|1.5": {
@@ -85,7 +85,7 @@
    "taux_reussite": 1.0,
    "taux_prudent": 0.271,
    "r_moyen": 1.5,
-   "pnl_eur": 2.8,
+   "pnl_eur": 2.74,
    "alerte_autorisee": false
   },
   "M15-INDECISE|2.0": {
@@ -96,7 +96,7 @@
    "taux_reussite": 0.0,
    "taux_prudent": 0.0,
    "r_moyen": -1.0,
-   "pnl_eur": -1.96,
+   "pnl_eur": -1.92,
    "alerte_autorisee": false
   },
   "TOUS|1.0": {
@@ -107,7 +107,7 @@
    "taux_reussite": 1.0,
    "taux_prudent": 0.426,
    "r_moyen": 1.0,
-   "pnl_eur": 3.2,
+   "pnl_eur": 3.21,
    "alerte_autorisee": false
   },
   "TOUS|1.5": {
@@ -118,7 +118,7 @@
    "taux_reussite": 1.0,
    "taux_prudent": 0.426,
    "r_moyen": 1.5,
-   "pnl_eur": 4.89,
+   "pnl_eur": 4.9,
    "alerte_autorisee": false
   },
   "TOUS|2.0": {
@@ -129,7 +129,7 @@
    "taux_reussite": 0.5,
    "taux_prudent": 0.121,
    "r_moyen": 0.5,
-   "pnl_eur": 0.86,
+   "pnl_eur": 1.0,
    "alerte_autorisee": false
   },
   "VENTE-B|1.0": {
@@ -140,7 +140,7 @@
    "taux_reussite": 1.0,
    "taux_prudent": 0.271,
    "r_moyen": 1.0,
-   "pnl_eur": 1.85,
+   "pnl_eur": 1.81,
    "alerte_autorisee": false
   },
   "VENTE-B|1.5": {
@@ -151,7 +151,7 @@
    "taux_reussite": 1.0,
    "taux_prudent": 0.271,
    "r_moyen": 1.5,
-   "pnl_eur": 2.8,
+   "pnl_eur": 2.74,
    "alerte_autorisee": false
   },
   "VENTE-B|2.0": {
@@ -162,7 +162,7 @@
    "taux_reussite": 0.0,
    "taux_prudent": 0.0,
    "r_moyen": -1.0,
-   "pnl_eur": -1.96,
+   "pnl_eur": -1.92,
    "alerte_autorisee": false
   }
  },
