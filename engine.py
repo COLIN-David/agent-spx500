@@ -6,9 +6,10 @@ from simulate import Portfolio
 from strategy import evaluate
 
 
-def run(df, dates, capitals=None, eurusd=config.EURUSD_FALLBACK):
+def run(df, dates, capitals=None, eurusd=config.EURUSD_FALLBACK, evaluator=evaluate):
     """Parcourt les bougies des séances `dates` et simule un portefeuille par ratio.
 
+    `evaluator` : famille de setups (strategy.evaluate = EMA, orb.evaluate = ORB).
     Retourne (portefeuilles, signaux, compteur des raisons de refus).
     """
     capitals = capitals or {}
@@ -19,7 +20,7 @@ def run(df, dates, capitals=None, eurusd=config.EURUSD_FALLBACK):
     for i in range(len(df)):
         if df.index[i].date() not in dates:
             continue
-        sig, why = evaluate(df, i)
+        sig, why = evaluator(df, i)
         if sig is None:
             if why != "hors fenêtre":
                 refus[why] += 1

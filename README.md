@@ -17,6 +17,10 @@ Agent d'analyse et de **simulation** sur le S&P 500. Il ne passe **aucun ordre r
   et par ratio, causes de pertes les plus fréquentes. Les réglages sont proposés
   dans la leçon de 17h et modifiés **seulement après validation**.
 
+- **2e famille testée à part** (`orb.py`) : Opening Range Breakout 9h30-9h45 NY,
+  portefeuilles séparés, backtest uniquement tant qu'elle n'a pas prouvé un résultat
+  positif hors réglage (`reports/VALIDATION.md`).
+
 ## Règles de setup (projet « Alerte Trading SP500 »)
 
 - ACHAT : tendance H1 haussière, structure M15 HH/HL, pullback sur l'EMA20 M5,

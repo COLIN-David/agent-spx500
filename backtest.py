@@ -13,16 +13,27 @@ import data
 import engine
 import learn
 import openings
+import orb
 import report
 import zones
 from strategy import prepare
 
 
-# Variantes comparées : {nom: réglages config modifiés}. « actuel » = config.py tel quel.
+# Variantes comparées : {nom: (réglages config modifiés, famille)}. « actuel » = config.py tel quel.
 VARIANTES = {
-    "référence (sans assouplissement M15)": {"ACCEPT_INDECISE_M15": False},
-    "actuel": {},
+    "référence (sans assouplissement M15)": ({"ACCEPT_INDECISE_M15": False}, "EMA"),
+    "actuel": ({}, "EMA"),
+    "ORB 9h30-9h45 (brut)": ({"ORB_H1_FILTER": False}, "ORB"),
+    "ORB + filtre tendance H1": ({"ORB_H1_FILTER": True}, "ORB"),
 }
+FAMILLES = {"EMA": None, "ORB": orb.evaluate}
+
+
+def run_family(df, days, fx, famille):
+    ev = FAMILLES[famille]
+    if ev is None:
+        return engine.run(df, days, eurusd=fx)
+    return engine.run(df, days, eurusd=fx, evaluator=ev)
 
 
 def _metrics(pfs) -> dict:
@@ -51,12 +62,12 @@ def validation(df, sessions, fx) -> str:
         lines += [f"## {name} : {days[0]:%d/%m} → {days[-1]:%d/%m} ({len(days)} séances)", "",
                   "| Variante | Ratio | Trades | Réussite | Total R | R moyen | Résultat |",
                   "|---|---|---|---|---|---|---|"]
-        for vname, over in VARIANTES.items():
+        for vname, (over, famille) in VARIANTES.items():
             saved = {k: getattr(config, k) for k in over}
             for k, v in over.items():
                 setattr(config, k, v)
             try:
-                pfs, _, _ = engine.run(df, days, eurusd=fx)
+                pfs, _, _ = run_family(df, days, fx, famille)
             finally:
                 for k, v in saved.items():
                     setattr(config, k, v)
@@ -66,6 +77,23 @@ def validation(df, sessions, fx) -> str:
                 lines.append(f"| {vname} | {r}:1 | {m['n']} | {wr} | {m['r']:+.2f} | {rm} | {m['eur']:+.2f} € |")
         lines.append("")
     return "\n".join(lines)
+
+
+def orb_section(df, days, fx) -> tuple:
+    """2e famille testée à part : Opening Range Breakout 9h30-9h45 NY."""
+    pfs, _, refus = engine.run(df, days, eurusd=fx, evaluator=orb.evaluate)
+    lines = ["", "## 2e famille testée à part : Opening Range Breakout 9h30-9h45 NY", "",
+             "> Portefeuilles séparés, backtest uniquement : aucune alerte tant que",
+             "> l'ORB n'a pas prouvé un résultat positif hors réglage (voir VALIDATION.md).", "",
+             f"Réglages : stop = {config.ORB_SL}, dernière entrée {config.ORB_LAST_ENTRY} NY, "
+             f"filtre H1 = {'oui' if config.ORB_H1_FILTER else 'non'}", "",
+             report.portfolio_table(pfs), ""]
+    for pf in pfs.values():
+        lines += [report.trades_section(pf), ""]
+    lines += ["Raisons de refus ORB :", ""]
+    lines += [f"- {k} : {v}" for k, v in refus.most_common(8)]
+    trades = [t for pf in pfs.values() for t in pf.trades]
+    return "\n".join(lines), trades
 
 
 def main():
@@ -91,6 +119,10 @@ def main():
         json.dump({"ouvertures": ouv, "zones": zst}, f, ensure_ascii=False, indent=1, default=str)
 
     md = report.build("Entraînement SPX500 — simulation 2 semaines", pfs, stats, ouv, refus, period, zst)
+    orb_md, orb_trades = orb_section(df, test_days, fx)
+    md += "\n" + orb_md + "\n"
+    with open("state/orb_backtest.json", "w", encoding="utf-8") as f:
+        json.dump(orb_trades, f, ensure_ascii=False, indent=1, default=str)
     name = f"reports/entrainement_{datetime.now():%Y-%m-%d}.md"
     for path in (name, "reports/DERNIER_ENTRAINEMENT.md"):
         with open(path, "w", encoding="utf-8") as f:

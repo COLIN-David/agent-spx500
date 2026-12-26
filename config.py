@@ -60,6 +60,17 @@ SL_LOOKBACK_BARS = 6        # bougies M5 pour trouver le dernier HL / LH
 ACCEPT_INDECISE_M15 = True
 INDECISE_MIN_H1_STRENGTH = 0.5
 
+# --- 2e famille : Opening Range Breakout (orb.py) — backtest seulement --------
+# Range = 9h30 → ORB_END (NY). Testé à part (portefeuilles séparés), il n'envoie
+# aucune alerte tant qu'il n'a pas prouvé un résultat positif hors réglage.
+ORB_END = "09:45"
+ORB_LAST_ENTRY = "11:00"    # plus de cassure prise après
+ORB_MIN_WIDTH_ATR = 1.0     # range trop étroit (bruit) → refus
+ORB_MAX_WIDTH_ATR = 6.0     # range trop large → refus
+ORB_SL = "mid"              # "mid" = milieu du range, "opposite" = autre extrémité
+ORB_SL_MAX_ATR = 3.0        # stop trop large → refus
+ORB_H1_FILTER = False       # True = pas de cassure contre la tendance H1
+
 # --- Ratios gain:risque testés en parallèle ---------------------------------
 RATIOS = [1.0, 1.5, 2.0]
 
