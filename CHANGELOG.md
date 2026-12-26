@@ -27,3 +27,39 @@ alors que H1 est en tendance (106 bougies).
 **Prochaines étapes prévues** : Opening Range Breakout 9h30-9h45 NY en 2e famille testée
 en parallèle ; filtre annonces US (FOMC, CPI, NFP) ; mesures Smart Money (order blocks,
 FVG, BOS/CHoCH, liquidité). Le filtre « H1 en range » (1er motif de refus) sera étudié aussi.
+
+## 2026-12-26 — Révision hebdomadaire n°2
+
+**Constat (11/12 → 24/12)** : toujours très peu de trades. Backtest 10 séances : 2 trades
+(1:1 +3,21 € ; 1,5:1 +4,90 € ; 2:1 +1,00 €). Direct semaine 21→24/12 : 1 trade
+(23/12 ACHAT note A, take-profit : +1,40 € en 1:1, +2,16 € en 1,5:1, +2,92 € en 2:1).
+Refus principaux : pas de pullback EMA20 (113), H1 en range (102).
+L'assouplissement M15 du 19/12 tient toujours hors réglage (6 → 10 trades, +4,0 → +6,0 R en 1:1).
+
+1. **Opening Range Breakout 9h30-9h45 NY** (`orb.py`, `config.ORB_*`) : 2e famille testée
+   en parallèle, portefeuilles séparés, **backtest uniquement, aucune alerte**.
+   Range = 3 premières bougies M5 ; entrée à la 1re clôture hors du range (9h50 → 11h00 NY) ;
+   stop au milieu du range ; une tentative par jour. Deux variantes mesurées : brute et
+   avec filtre tendance H1 (pas de cassure contre H1). Trades : `state/orb_backtest.json`.
+   - Raison : multiplier les occasions de mesure sans toucher à la stratégie EMA.
+   - Effet mesuré (Actions du 26/12, ES=F 5 min Yahoo) :
+     - Réglage 11/12→24/12 : 2 trades clôturés, 2 pertes (−2,0 R) pour les deux variantes.
+       5 cassures refusées : stop (milieu du range ≈ 15-20 pts) trop large pour 0,01 lot
+       avec 2 % de 100 €.
+     - Validation 20/10→10/12 (37 séances) : brut 17-19 trades, 53 % ; +1,0 R (1:1),
+       +5,1 R (1,5:1), +7,8 R (2:1). Filtre H1 : 11-12 trades, 67-73 % ; +5,0 R (1:1),
+       +8,1 R (1,5:1), +8,8 R (2:1).
+   - **Décision : gardé en mesure seulement, pas d'alerte.** Négatif sur la période de
+     réglage, positif hors réglage : pas assez de preuve. Le choix brut / filtre H1 ne sera
+     pas fait sur la période de validation (sinon elle ne sert plus de contrôle) ; on
+     attend plus de séances.
+
+**Points relevés** :
+- Avec 100 € et 0,01 lot minimum, le stop max est ≈ 22 pts : l'ORB y bute souvent.
+- Séance courte du 24/12 (clôture 13h) : un trade simulé reste « ouvert » faute de
+  clôture forcée avant la fin des données. À corriger (clôture forcée à la dernière
+  bougie de la séance).
+
+**Prochaines étapes prévues** : filtre annonces US (FOMC, CPI, NFP) avec un calendrier
+vérifié ; mesures Smart Money (order blocks, FVG, BOS/CHoCH, liquidité) ; étude du
+refus « H1 en range ».
