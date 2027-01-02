@@ -68,6 +68,20 @@ def _h1_pullback_trend(r) -> str:
     return "range"
 
 
+def _h1_range_cause(r) -> str:
+    """Diagnostic : pourquoi H1 est classé « range » (mesure seulement)."""
+    vals = [r.get(c) for c in ("h1_close", "h1_ema20", "h1_ema60", "h1_atr", "h1_slope")]
+    if any(pd.isna(v) for v in vals) or vals[3] <= 0:
+        return "H1 en range"
+    close, e20, e60, a, slope = vals
+    strength = (e20 - e60) / a
+    if abs(strength) < 0.3:
+        return "H1 en range : EMA20/EMA60 H1 collées (< 0,3 ATR)"
+    if (strength > 0) != (slope > 0):
+        return "H1 en range : pente EMA20 H1 contraire à l'écart EMA20/EMA60"
+    return "H1 en range : clôture H1 de l'autre côté de son EMA20"
+
+
 def evaluate(df: pd.DataFrame, i: int):
     """Analyse la bougie M5 n° i (clôturée). Retourne (signal | None, raison)."""
     r = df.iloc[i]
@@ -88,7 +102,7 @@ def evaluate(df: pd.DataFrame, i: int):
     elif trend == "baissière" and struct == "LH/LL":
         side = "VENTE"
     elif trend == "range":
-        return None, "H1 en range"
+        return None, _h1_range_cause(r)
     elif struct == "indécise" and config.ACCEPT_INDECISE_M15:
         h1s = abs(r["h1_strength"]) if pd.notna(r["h1_strength"]) else 0
         side = "ACHAT" if trend == "haussière" else "VENTE"

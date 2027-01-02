@@ -63,3 +63,31 @@ L'assouplissement M15 du 19/12 tient toujours hors réglage (6 → 10 trades, +4
 **Prochaines étapes prévues** : filtre annonces US (FOMC, CPI, NFP) avec un calendrier
 vérifié ; mesures Smart Money (order blocks, FVG, BOS/CHoCH, liquidité) ; étude du
 refus « H1 en range ».
+
+## 2027-01-02 — Révision hebdomadaire n°3
+
+**Constat (17/12 → 31/12)** : backtest 10 séances : 2 trades, 2 gagnants (1:1 +2,47 € ;
+1,5:1 +3,79 € ; 2:1 +5,11 €). Direct semaine 28→31/12 : 1 trade (31/12 VENTE note B,
+structure M15 indécise acceptée, take-profit sur les 3 ratios : +1,06 / +1,62 / +2,18 €).
+Journal direct depuis le 16/12 : 3 trades ; 1:1 3/3, 1,5:1 2/3, 2:1 2/3.
+Refus principaux : pas de pullback EMA20 (116), H1 en range (111).
+L'assouplissement M15 du 19/12 tient toujours hors réglage (6 → 10 trades, +4,0 → +6,0 R en 1:1).
+ORB : positif sur les deux périodes cette semaine (réglage +0,6 à +2,6 R ; validation
++1,0 à +7,8 R), mais 5 trades seulement sur la période de réglage : toujours en mesure seule.
+
+1. **Test : tendance H1 « range » pendant un repli** (`config.H1_RANGE_TOL_ATR`, `strategy._h1_pullback_trend`) :
+   accepter H1 en tendance (note B max) si EMA20/EMA60 H1 alignées (écart ≥ 0,5 ATR H1),
+   pente EMA20 dans le même sens, clôture H1 à moins de 0,5 ATR de son EMA20.
+   - Raison : « H1 en range » est le 2e motif de refus ; hypothèse : le repli M5 fait
+     repasser la clôture H1 sous son EMA20 et bloque les meilleurs pullbacks.
+   - Effet mesuré (Actions du 02/01, run 53255260961) : **aucune différence**.
+     Réglage 2 → 2 trades, validation 10 → 10 trades, résultats identiques.
+   - **Décision : non activé** (`H1_RANGE_TOL_ATR = 0`). Hypothèse fausse : ce n'est pas
+     la clôture H1 qui bloque. Code gardé (désactivé) pour un futur test.
+2. **Diagnostic « H1 en range »** (`strategy._h1_range_cause`) : le motif est découpé en
+   3 causes (EMA20/EMA60 collées, pente contraire, clôture du mauvais côté). Mesure seule,
+   ne change aucun trade. Sert à cibler la prochaine règle à tester.
+
+**Prochaines étapes prévues** : agir sur la cause principale du « H1 en range » selon le
+diagnostic ; étudier « pas de pullback EMA20 » (tolérance de contact) ; filtre annonces US
+(FOMC, CPI, NFP) avec calendrier vérifié ; mesures Smart Money.

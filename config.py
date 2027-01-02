@@ -63,7 +63,7 @@ INDECISE_MIN_H1_STRENGTH = 0.5
 # Tendance H1 classée « range » uniquement parce que la clôture H1 est repassée
 # sous (sur) son EMA20 pendant le repli. 0 = désactivé (règle d'origine).
 # Testé en variante dans reports/VALIDATION.md avant toute activation (note B max).
-H1_RANGE_TOL_ATR = 0.0          # valeur testée : 0.5
+H1_RANGE_TOL_ATR = 0.0          # testé à 0.5 le 02/01/2027 : aucun trade en plus → laissé à 0
 H1_RANGE_MIN_STRENGTH = 0.5     # écart EMA20/EMA60 H1 minimum (en ATR H1)
 
 # --- 2e famille : Opening Range Breakout (orb.py) — backtest seulement --------
