@@ -22,6 +22,7 @@ def prepare(m5: pd.DataFrame) -> pd.DataFrame:
     h1 = add_basics(resample(m5[["open", "high", "low", "close"]], "1h"))
     h1["trend"] = h1_trend(h1)
     h1["strength"] = (h1["ema20"] - h1["ema60"]) / h1["atr"]
+    h1["slope"] = h1["ema20"] - h1["ema20"].shift(3)
 
     base = m5.reset_index(names="ts")
     base["end"] = base["ts"] + pd.Timedelta("5min")
@@ -36,7 +37,7 @@ def prepare(m5: pd.DataFrame) -> pd.DataFrame:
                         .drop(columns="ts_m15").sort_values("end"),
                         on="end", direction="backward")
     out = pd.merge_asof(out,
-                        side(h1, "1h", ["close", "ema20", "ema60", "atr", "trend", "strength"], "h1")
+                        side(h1, "1h", ["close", "ema20", "ema60", "atr", "trend", "strength", "slope"], "h1")
                         .drop(columns="ts_h1").sort_values("end"),
                         on="end", direction="backward")
     out = out.set_index("ts")
@@ -46,6 +47,25 @@ def prepare(m5: pd.DataFrame) -> pd.DataFrame:
 
 def _hhmm(ts) -> str:
     return ts.strftime("%H:%M")
+
+
+def _h1_pullback_trend(r) -> str:
+    """H1 « range » seulement parce que la clôture H1 repasse sous (sur) son EMA20
+    pendant le repli, alors que EMA20/EMA60 restent alignées avec une pente nette.
+    Accepté si : écart EMA20/EMA60 ≥ H1_RANGE_MIN_STRENGTH ATR H1, pente EMA20 dans
+    le même sens, et clôture H1 à moins de H1_RANGE_TOL_ATR ATR H1 de son EMA20."""
+    vals = [r.get(c) for c in ("h1_close", "h1_ema20", "h1_ema60", "h1_atr", "h1_slope")]
+    if any(pd.isna(v) for v in vals) or vals[3] <= 0:
+        return "range"
+    close, e20, e60, a, slope = vals
+    strength = (e20 - e60) / a
+    if abs(strength) < config.H1_RANGE_MIN_STRENGTH:
+        return "range"
+    if strength > 0 and slope > 0 and close >= e20 - config.H1_RANGE_TOL_ATR * a:
+        return "haussière"
+    if strength < 0 and slope < 0 and close <= e20 + config.H1_RANGE_TOL_ATR * a:
+        return "baissière"
+    return "range"
 
 
 def evaluate(df: pd.DataFrame, i: int):
@@ -59,6 +79,10 @@ def evaluate(df: pd.DataFrame, i: int):
 
     trend, struct = r["h1_trend"], r["m15_struct"]
     relaxed = False
+    h1_relaxed = False
+    if trend == "range" and config.H1_RANGE_TOL_ATR > 0:
+        trend = _h1_pullback_trend(r)
+        h1_relaxed = trend != "range"
     if trend == "haussière" and struct == "HH/HL":
         side = "ACHAT"
     elif trend == "baissière" and struct == "LH/LL":
@@ -122,8 +146,8 @@ def evaluate(df: pd.DataFrame, i: int):
              + max(0.0, 1 - dist / config.MAX_DIST_EMA_ATR) * 15
              + (15 if m15_ok else 0))
     grade = "A" if score >= 75 else "B" if score >= 55 else "C"
-    if relaxed and grade == "A":
-        grade = "B"  # structure M15 non confirmée : jamais en note A
+    if (relaxed or h1_relaxed) and grade == "A":
+        grade = "B"  # structure M15 ou tendance H1 non confirmée : jamais en note A
 
     tags = []
     if t < "10:00":
@@ -142,6 +166,8 @@ def evaluate(df: pd.DataFrame, i: int):
         tags.append("M15 pas encore du bon côté de son EMA20")
     if relaxed:
         tags.append("Structure M15 indécise (acceptée car H1 en tendance nette)")
+    if h1_relaxed:
+        tags.append("H1 en repli sous/sur son EMA20 (accepté : EMA20/EMA60 H1 alignées)")
 
     return {
         "bar": i, "time": df.index[i] + pd.Timedelta("5min"), "side": side,
@@ -151,5 +177,6 @@ def evaluate(df: pd.DataFrame, i: int):
         "ema20": float(r["ema20"]), "ema60": float(r["ema60"]),
         "h1_strength": round(float(strength), 2), "wick": round(float(wick), 2),
         "engulf": bool(engulf), "dist_ema_atr": round(float(dist), 2),
-        "in_zone": in_zone, "struct_relax": relaxed, "entry_tags": tags,
+        "in_zone": in_zone, "struct_relax": relaxed, "h1_relax": h1_relaxed,
+        "entry_tags": tags,
     }, "setup valide"

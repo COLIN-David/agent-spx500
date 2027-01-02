@@ -60,6 +60,12 @@ SL_LOOKBACK_BARS = 6        # bougies M5 pour trouver le dernier HL / LH
 ACCEPT_INDECISE_M15 = True
 INDECISE_MIN_H1_STRENGTH = 0.5
 
+# Tendance H1 classée « range » uniquement parce que la clôture H1 est repassée
+# sous (sur) son EMA20 pendant le repli. 0 = désactivé (règle d'origine).
+# Testé en variante dans reports/VALIDATION.md avant toute activation (note B max).
+H1_RANGE_TOL_ATR = 0.0          # valeur testée : 0.5
+H1_RANGE_MIN_STRENGTH = 0.5     # écart EMA20/EMA60 H1 minimum (en ATR H1)
+
 # --- 2e famille : Opening Range Breakout (orb.py) — backtest seulement --------
 # Range = 9h30 → ORB_END (NY). Testé à part (portefeuilles séparés), il n'envoie
 # aucune alerte tant qu'il n'a pas prouvé un résultat positif hors réglage.

@@ -23,6 +23,7 @@ from strategy import prepare
 VARIANTES = {
     "référence (sans assouplissement M15)": ({"ACCEPT_INDECISE_M15": False}, "EMA"),
     "actuel": ({}, "EMA"),
+    "test : H1 repli toléré (0,5 ATR)": ({"H1_RANGE_TOL_ATR": 0.5}, "EMA"),
     "ORB 9h30-9h45 (brut)": ({"ORB_H1_FILTER": False}, "ORB"),
     "ORB + filtre tendance H1": ({"ORB_H1_FILTER": True}, "ORB"),
 }
