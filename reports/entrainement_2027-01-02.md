@@ -68,15 +68,15 @@ Aucune perte.
 ## Pourquoi l'agent n'a pas pris position (bougies examinées)
 
 - pas de pullback sur l'EMA20 : 117
-- H1 en range : 111
+- H1 en range : pente EMA20 H1 contraire à l'écart EMA20/EMA60 : 71
+- H1 en range : clôture H1 de l'autre côté de son EMA20 : 28
 - structure M15 LH/LL non alignée avec H1 haussière : 22
 - pas de clôture du bon côté de l'EMA20 : 22
 - structure M15 indécise et M15 du mauvais côté de l'EMA20 : 15
+- H1 en range : EMA20/EMA60 H1 collées (< 0,3 ATR) : 12
 - structure M15 indécise et tendance H1 pas assez nette : 10
 - bougie de rejet trop faible : 8
 - [1.0] stop trop large pour 0,01 lot avec ce risque : 3
-- [1.5] stop trop large pour 0,01 lot avec ce risque : 3
-- [2.0] stop trop large pour 0,01 lot avec ce risque : 3
 
 ### Détail des trades — ratio 1.0:1
 
