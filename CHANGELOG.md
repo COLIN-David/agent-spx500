@@ -87,7 +87,10 @@ ORB : positif sur les deux périodes cette semaine (réglage +0,6 à +2,6 R ; va
 2. **Diagnostic « H1 en range »** (`strategy._h1_range_cause`) : le motif est découpé en
    3 causes (EMA20/EMA60 collées, pente contraire, clôture du mauvais côté). Mesure seule,
    ne change aucun trade. Sert à cibler la prochaine règle à tester.
+   - Premier résultat (17/12 → 31/12, bougies refusées) : pente EMA20 H1 contraire
+     à l'écart EMA20/EMA60 **71** ; clôture H1 du mauvais côté 28 ; EMA collées 12.
+     → Le blocage vient surtout de la pente EMA20 H1 sur 3 bougies (correction H1 en cours).
 
-**Prochaines étapes prévues** : agir sur la cause principale du « H1 en range » selon le
-diagnostic ; étudier « pas de pullback EMA20 » (tolérance de contact) ; filtre annonces US
+**Prochaines étapes prévues** : tester une pente EMA20 H1 mesurée sur plus de bougies
+(ou tolérée si EMA20/EMA60 bien écartées), en variante d'abord ; étudier « pas de pullback EMA20 » (tolérance de contact) ; filtre annonces US
 (FOMC, CPI, NFP) avec calendrier vérifié ; mesures Smart Money.
