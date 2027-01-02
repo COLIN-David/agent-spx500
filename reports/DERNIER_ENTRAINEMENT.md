@@ -8,9 +8,9 @@ Période : 17/12/2026 → 31/12/2026 · Capital de départ : 100 € simulés ·
 
 | Ratio gain:risque | Trades | Gagnants | Réussite | Résultat | Capital final |
 |---|---|---|---|---|---|
-| 1.0:1 | 2 | 2 | 100 % | +2.43 € | 102.44 € |
-| 1.5:1 | 2 | 2 | 100 % | +3.74 € | 103.74 € |
-| 2.0:1 | 2 | 2 | 100 % | +5.04 € | 105.04 € |
+| 1.0:1 | 2 | 2 | 100 % | +2.47 € | 102.47 € |
+| 1.5:1 | 2 | 2 | 100 % | +3.79 € | 103.79 € |
+| 2.0:1 | 2 | 2 | 100 % | +5.11 € | 105.11 € |
 
 ## Taux de réussite par catégorie de setup
 
@@ -61,13 +61,13 @@ Aucune perte.
 
 ## Zones d'offre et de demande
 
-- Zones détectées (M15) : **66**
+- Zones détectées (M15) : **68**
 - Zones de demande testées : 22, respectées (rebond ≥ 1 ATR) : **50 %**
-- Zones d'offre testées : 33, respectées : **58 %**
+- Zones d'offre testées : 35, respectées : **60 %**
 
 ## Pourquoi l'agent n'a pas pris position (bougies examinées)
 
-- pas de pullback sur l'EMA20 : 116
+- pas de pullback sur l'EMA20 : 117
 - H1 en range : 111
 - structure M15 LH/LL non alignée avec H1 haussière : 22
 - pas de clôture du bon côté de l'EMA20 : 22
@@ -82,22 +82,22 @@ Aucune perte.
 
 | Heure Réunion | Sens | Note | Lots | Entrée | SL | TP | Sortie | R | € |
 |---|---|---|---|---|---|---|---|---|---|
-| 23/12 20h20 | ACHAT | A | 0.02 | 7391.0 | 7383.2 | 7398.8 | take-profit | +1.00 | +1.37 |
+| 23/12 20h20 | ACHAT | A | 0.02 | 7391.2 | 7383.2 | 7399.3 | take-profit | +1.00 | +1.41 |
 | 31/12 19h15 | VENTE | B | 0.01 | 7352.5 | 7364.3 | 7340.7 | take-profit | +1.00 | +1.06 |
 
 ### Détail des trades — ratio 1.5:1
 
 | Heure Réunion | Sens | Note | Lots | Entrée | SL | TP | Sortie | R | € |
 |---|---|---|---|---|---|---|---|---|---|
-| 23/12 20h20 | ACHAT | A | 0.02 | 7391.0 | 7383.2 | 7402.8 | take-profit | +1.50 | +2.12 |
-| 31/12 19h15 | VENTE | B | 0.01 | 7352.5 | 7364.3 | 7334.8 | take-profit | +1.50 | +1.62 |
+| 23/12 20h20 | ACHAT | A | 0.02 | 7391.2 | 7383.2 | 7403.4 | take-profit | +1.50 | +2.18 |
+| 31/12 19h15 | VENTE | B | 0.01 | 7352.5 | 7364.3 | 7334.8 | take-profit | +1.50 | +1.61 |
 
 ### Détail des trades — ratio 2.0:1
 
 | Heure Réunion | Sens | Note | Lots | Entrée | SL | TP | Sortie | R | € |
 |---|---|---|---|---|---|---|---|---|---|
-| 23/12 20h20 | ACHAT | A | 0.02 | 7391.0 | 7383.2 | 7406.7 | take-profit | +2.00 | +2.86 |
-| 31/12 19h15 | VENTE | B | 0.01 | 7352.5 | 7364.3 | 7328.9 | take-profit | +2.00 | +2.18 |
+| 23/12 20h20 | ACHAT | A | 0.02 | 7391.2 | 7383.2 | 7407.4 | take-profit | +2.00 | +2.94 |
+| 31/12 19h15 | VENTE | B | 0.01 | 7352.5 | 7364.3 | 7328.9 | take-profit | +2.00 | +2.17 |
 
 
 ## 2e famille testée à part : Opening Range Breakout 9h30-9h45 NY
@@ -109,39 +109,39 @@ Réglages : stop = mid, dernière entrée 11:00 NY, filtre H1 = non
 
 | Ratio gain:risque | Trades | Gagnants | Réussite | Résultat | Capital final |
 |---|---|---|---|---|---|
-| 1.0:1 | 5 | 3 | 60 % | +0.29 € | 100.30 € |
-| 1.5:1 | 5 | 3 | 60 % | +1.36 € | 101.36 € |
-| 2.0:1 | 5 | 3 | 60 % | +2.43 € | 102.43 € |
+| 1.0:1 | 5 | 3 | 60 % | +0.32 € | 100.32 € |
+| 1.5:1 | 5 | 3 | 60 % | +1.41 € | 101.40 € |
+| 2.0:1 | 5 | 3 | 60 % | +2.49 € | 102.49 € |
 
 ### Détail des trades — ratio 1.0:1
 
 | Heure Réunion | Sens | Note | Lots | Entrée | SL | TP | Sortie | R | € |
 |---|---|---|---|---|---|---|---|---|---|
-| 22/12 18h55 | VENTE | B | 0.01 | 7367.5 | 7379.1 | 7355.9 | stop-loss | -1.00 | -1.16 |
-| 24/12 19h05 | ACHAT | B | 0.01 | 7487.2 | 7471.4 | 7503.1 | clôture forcée (fin de séance) | +0.60 | +0.84 |
-| 28/12 19h15 | ACHAT | B | 0.01 | 7468.5 | 7454.2 | 7482.8 | stop-loss | -1.00 | -1.41 |
-| 29/12 19h15 | VENTE | B | 0.01 | 7462.0 | 7473.6 | 7450.4 | take-profit | +1.00 | +1.05 |
-| 30/12 19h30 | VENTE | B | 0.01 | 7443.2 | 7454.1 | 7432.4 | take-profit | +1.00 | +0.97 |
+| 22/12 18h55 | VENTE | B | 0.01 | 7367.5 | 7379.1 | 7355.9 | stop-loss | -1.00 | -1.15 |
+| 24/12 19h05 | ACHAT | B | 0.01 | 7487.2 | 7471.4 | 7503.1 | clôture forcée (fin de séance) | +0.58 | +0.82 |
+| 28/12 19h15 | ACHAT | B | 0.01 | 7468.5 | 7454.2 | 7482.8 | stop-loss | -1.00 | -1.40 |
+| 29/12 19h15 | VENTE | B | 0.01 | 7461.8 | 7473.6 | 7449.9 | take-profit | +1.00 | +1.06 |
+| 30/12 19h30 | VENTE | B | 0.01 | 7443.0 | 7454.1 | 7431.9 | take-profit | +1.00 | +0.99 |
 
 ### Détail des trades — ratio 1.5:1
 
 | Heure Réunion | Sens | Note | Lots | Entrée | SL | TP | Sortie | R | € |
 |---|---|---|---|---|---|---|---|---|---|
-| 22/12 18h55 | VENTE | B | 0.01 | 7367.5 | 7379.1 | 7350.1 | stop-loss | -1.00 | -1.16 |
-| 24/12 19h05 | ACHAT | B | 0.01 | 7487.2 | 7471.4 | 7511.1 | clôture forcée (fin de séance) | +0.60 | +0.84 |
-| 28/12 19h15 | ACHAT | B | 0.01 | 7468.5 | 7454.2 | 7489.9 | stop-loss | -1.00 | -1.41 |
-| 29/12 19h15 | VENTE | B | 0.01 | 7462.0 | 7473.6 | 7444.6 | take-profit | +1.50 | +1.60 |
-| 30/12 19h30 | VENTE | B | 0.01 | 7443.2 | 7454.1 | 7426.9 | take-profit | +1.50 | +1.49 |
+| 22/12 18h55 | VENTE | B | 0.01 | 7367.5 | 7379.1 | 7350.1 | stop-loss | -1.00 | -1.15 |
+| 24/12 19h05 | ACHAT | B | 0.01 | 7487.2 | 7471.4 | 7511.1 | clôture forcée (fin de séance) | +0.58 | +0.82 |
+| 28/12 19h15 | ACHAT | B | 0.01 | 7468.5 | 7454.2 | 7489.9 | stop-loss | -1.00 | -1.40 |
+| 29/12 19h15 | VENTE | B | 0.01 | 7461.8 | 7473.6 | 7443.9 | take-profit | +1.50 | +1.62 |
+| 30/12 19h30 | VENTE | B | 0.01 | 7443.0 | 7454.1 | 7426.3 | take-profit | +1.50 | +1.52 |
 
 ### Détail des trades — ratio 2.0:1
 
 | Heure Réunion | Sens | Note | Lots | Entrée | SL | TP | Sortie | R | € |
 |---|---|---|---|---|---|---|---|---|---|
-| 22/12 18h55 | VENTE | B | 0.01 | 7367.5 | 7379.1 | 7344.2 | stop-loss | -1.00 | -1.16 |
-| 24/12 19h05 | ACHAT | B | 0.01 | 7487.2 | 7471.4 | 7519.0 | clôture forcée (fin de séance) | +0.60 | +0.84 |
-| 28/12 19h15 | ACHAT | B | 0.01 | 7468.5 | 7454.2 | 7497.0 | stop-loss | -1.00 | -1.41 |
-| 29/12 19h15 | VENTE | B | 0.01 | 7462.0 | 7473.6 | 7438.8 | take-profit | +2.00 | +2.15 |
-| 30/12 19h30 | VENTE | B | 0.01 | 7443.2 | 7454.1 | 7421.5 | take-profit | +2.00 | +2.01 |
+| 22/12 18h55 | VENTE | B | 0.01 | 7367.5 | 7379.1 | 7344.2 | stop-loss | -1.00 | -1.15 |
+| 24/12 19h05 | ACHAT | B | 0.01 | 7487.2 | 7471.4 | 7519.0 | clôture forcée (fin de séance) | +0.58 | +0.82 |
+| 28/12 19h15 | ACHAT | B | 0.01 | 7468.5 | 7454.2 | 7497.0 | stop-loss | -1.00 | -1.40 |
+| 29/12 19h15 | VENTE | B | 0.01 | 7461.8 | 7473.6 | 7438.0 | take-profit | +2.00 | +2.18 |
+| 30/12 19h30 | VENTE | B | 0.01 | 7443.0 | 7454.1 | 7420.8 | take-profit | +2.00 | +2.04 |
 
 Raisons de refus ORB :
 
